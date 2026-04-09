@@ -1,0 +1,44 @@
+﻿@model VetClinic.ViewModels.DashboardViewModel
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Панель адміністратора</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h4 class="card-title text-success">Загальні показники</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Активні лікарі: @Model.Totals.ActiveDoctors</li>
+                        <li class="list-group-item">Пацієнти: @Model.Totals.TotalPatients</li>
+                        <li class="list-group-item">Домашні улюбленці: @Model.Totals.TotalPets</li>
+                        <li class="list-group-item">Прийоми: @Model.Totals.TotalAppointments</li>
+                        <li class="list-group-item">Хвороби: @Model.Totals.TotalDiseases</li>
+                        <li class="list-group-item">Терапії: @Model.Totals.TotalTherapies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h4 class="card-title text-info">Сьогодні</h4>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Всього прийомів: @Model.Today.Total</li>
+                        <li class="list-group-item">Заплановані: @Model.Today.Scheduled</li>
+                        <li class="list-group-item">Завершені: @Model.Today.Completed</li>
+                        <li class="list-group-item">Скасовані: @Model.Today.Cancelled</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <h4 class="card-title text-warning">Цього місяця</h4>
+            <p>Прийоми: <strong>@Model.ThisMonth.Appointments</strong></p>
+        </div>
+    </div>
+</div>

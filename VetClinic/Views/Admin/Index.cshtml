@@ -1,0 +1,38 @@
+﻿@model IEnumerable<VetClinic.ViewModels.AdminListViewModel>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Адміністратори</h2>
+    <table class="table table-hover shadow-sm rounded">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Телефон</th>
+                <th>Лікар</th>
+                <th>Пацієнт</th>
+                <th>Статус</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var admin in Model)
+            {
+                <tr>
+                    <td>@admin.Id</td>
+                    <td>@admin.PhoneNumber</td>
+                    <td>@admin.DoctorName</td>
+                    <td>@admin.PatientName</td>
+                    <td>
+                        <span class="badge @(admin.IsActive ? "bg-success" : "bg-secondary")">
+                            @(admin.IsActive ? "Активний" : "Деактивований")
+                        </span>
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@admin.Id" class="btn btn-sm doctors-btn">Деталі</a>
+                        <a asp-action="Edit" asp-route-id="@admin.Id" class="btn btn-sm appointment-btn">Редагувати</a>
+                        <a asp-action="Deactivate" asp-route-id="@admin.Id" class="btn btn-sm btn-danger">Деактивувати</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

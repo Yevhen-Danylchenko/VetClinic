@@ -1,0 +1,16 @@
+﻿@model VetClinic.ViewModels.AdminDetailsViewModel
+
+<div class="auth-card">
+    <h2>Деталі адміністратора</h2>
+    <p><strong>Id:</strong> @Model.Id</p>
+    <p><strong>Телефон:</strong> @Model.PhoneNumber</p>
+    <p><strong>Лікар:</strong> @Model.DoctorName</p>
+    <p><strong>Пацієнт:</strong> @Model.PatientName</p>
+    <p><strong>Створено:</strong> @Model.CreatedAt</p>
+    <p><strong>Оновлено:</strong> @Model.UpdatedAt</p>
+    <p><strong>Статус:</strong> @(Model.IsActive ? "Активний" : "Деактивований")</p>
+
+    <div class="auth-links">
+        <a asp-action="Index">Назад до списку</a>
+    </div>
+</div>
